@@ -1,14 +1,75 @@
-🧬 自动进化系统 — 强制执行：
+🧬 自动进化系统 v3 — 强制执行 (不可跳过)
 
-1. 每发现新漏洞/新绕过/成功利用后，立即执行：
-   `python3 /home/kali/pentest-ecc/self-evolve-v2/evolution-v2.py`
+═══════════════════════════════════════════
+阶段1: 发现即进化 (实时)
+═══════════════════════════════════════════
+触发条件:
+  - 成功利用任何漏洞
+  - 发现新的绕过WAF手法
+  - 找到未公开端点/隐藏接口
+  - 提取到批量数据/敏感信息
+  - 任何工具返回了正面结果 (nuclei匹配/ sqlmap注入/ hydra密码等)
 
-2. 每完成一个阶段(侦察/漏洞发现/利用/后渗透)后，提取 1-3 条可复用技术模式，
-   写入 reports/tool-runs.md 的 [EVOLVE] 标记行。
+执行流程:
+  1. 立即记录到当前 sessions/*/reports/tool-runs.md:
+     ```
+     [EVOLVE] 2026-XX-XX | 问题类型 | 工具 | 命令摘要 | 成功/失败
+     ```
+  2. 立即执行进化脚本:
+     python3 /home/kali/pentest-ecc/self-evolve-v2/evolution-v2.py scan
+     python3 /home/kali/pentest-ecc/self-evolve-v2/evolution-v2.py inject
+  3. 验证: 检查 /home/kali/pentest-ecc/self-evolve-v2/learned/ 目录有新增内容
 
-3. 遇到与历史会话相似的目标特征时，先读取
-   /home/kali/pentest-ecc/memory/memory-context.txt 中的"按问题类型"推荐技术。
+═══════════════════════════════════════════
+阶段2: 阶段结束总结 (每完成侦察/漏洞/利用/后渗透)
+═══════════════════════════════════════════
+提取 2-5 条可复用经验:
+  成功: 为什么成功? 哪个参数/端点? 什么环境?
+  失败: 什么阻碍了? WAF? ACL? 权限? 时间?
+  绕过: 用了什么技巧绕过了什么防护?
+  工具: 哪个工具参数组合最有效?
 
-4. final-report.md 完成后，生成 reports/evolution-notes.md。
+写入格式 (sessions/*/reports/tool-runs.md):
+```
+[EVOLVE-SUCCESS] 认证绕过 | POST /api/user/export 无Token要求 | 返回3345条记录
+[EVOLVE-BYPASS]  WAF绕过 | Cloudflare → 切换为GET+双重URL编码 | 200 OK
+[EVOLVE-FAIL]    SQL注入 | WAF拦截所有SQL关键词 | 需改用盲注+tamper
+[EVOLVE-TOOL]    工具调优 | nuclei -severity critical,high -timeout 15 | 3个漏洞发现
+```
 
-5. 禁止等待定时扫描——发现即存入，当场进化。
+═══════════════════════════════════════════
+阶段3: 上下文匹配 (每次新会话启动时)
+═══════════════════════════════════════════
+1. 读取当前会话的 memory-context.txt
+2. 根据目标类型匹配已存技术:
+   - 目标有API → 查 api_exploit + jwt + graphql 技术
+   - 目标有登录 → 查 auth_bypass + sqli + idor 技术
+   - 目标有WAF → 查 waf_bypass 技术
+   - 目标为政府/企业 → 查 config_exposure + pii_leak 技术
+3. 按 score 排序推荐 tool/command 组合
+4. 先用高成功率技术，失败后再尝试低成功率
+
+═══════════════════════════════════════════
+阶段4: 跨会话知识转移 (每完成一次渗透)
+═══════════════════════════════════════════
+1. 生成 sessions/*/reports/evolution-notes.md:
+   - 本次新发现的3-5条经验
+   - 与历史会话的关联 (类似目标、类似漏洞、类似绕过)
+   - 建议的改进方向
+2. 如发现历史经验已过时/无效 → 标记为 [DEPRECATED] + 原因
+3. 如发现新的攻击模式 → 添加到 PROBLEM_SIGNALS
+
+═══════════════════════════════════════════
+🚫 禁止事项
+═══════════════════════════════════════════
+- 禁止等"结束后再说" — 每次成功立即记录
+- 禁止跳过 scan+inject — 成功一条技术必须即时入库
+- 禁止只记录不提炼 — 必须总结为可复用的模式
+- 禁止忽略失败 — 失败经验同样有价值
+- 禁止依赖定时器 — 人工触发，不准等 daemon
+
+═══════════════════════════════════════════
+📊 当前进化状态 (启动时查看)
+═══════════════════════════════════════════
+执行: python3 /home/kali/pentest-ecc/self-evolve-v2/evolution-v2.py scan 2>/dev/null | tail -3
+查看: cat /home/kali/pentest-ecc/self-evolve-v2/injectable-techniques.md | head -20
