@@ -303,7 +303,9 @@
 
 
 
-### 🎯 按问题类型 — AI 提炼的实战技术 (08-07 03:04)
+
+
+### 🎯 按问题类型 — AI 提炼的实战技术 (08-07 03:24)
 
 **API_EXPLOIT** | 工具: ffuf → burp → curl
 - ✅ `## FINDING 18: [CRITICAL] Swagger API Documentation Publicly Accessible **Severity**: CRITICAL (CVSS` (效100%)
@@ -433,3 +435,73 @@ API发现(hakrawler/katana) → Schema分析 → 参数挖掘(arjun/paramspider)
     └── iOS    → IPA分析 + 证书检查 + 密钥链
 ```
 
+
+# ═══════════════════════════════════════════════════════════════
+# 🌐 GitHub 知识库同步 — 88仓库本地可用
+# ═══════════════════════════════════════════════════════════════
+
+## PayloadsAllTheThings 攻击载荷库 (66个分类)
+
+| 攻击类型 | 本地Payload数 | 快速定位 |
+|---------|-------------|---------|
+| SQL Injection | 25 | learn/repos/swisskyrepo_PayloadsAllTheThings/SQL Injection/ |
+| XSS Injection | 21 | learn/repos/.../XSS Injection/ |
+| File Inclusion (LFI/RFI) | 17 | learn/repos/.../File Inclusion/ |
+| SSTI (模板注入) | 8 | learn/repos/.../Server Side Template Injection/ |
+| 反序列化 | 7 | learn/repos/.../Insecure Deserialization/ |
+| 源码管理泄露 | 6 | learn/repos/.../Insecure Source Code Management/ |
+| Directory Traversal | 5 | learn/repos/.../Directory Traversal/ |
+| LDAP Injection | 4 | learn/repos/.../LDAP Injection/ |
+| Open Redirect | 4 | learn/repos/.../Open Redirect/ |
+| Command Injection | 3 | learn/repos/.../Command Injection/ |
+| NoSQL Injection | 3 | learn/repos/.../NoSQL Injection/ |
+| SSRF | 3 | learn/repos/.../Server Side Request Forgery/ |
+| XXE | 3 | learn/repos/.../XXE Injection/ |
+| Upload Bypass | 3 | learn/repos/.../Upload Insecure Files/ |
+| CORS | 1 | learn/repos/.../CORS Misconfiguration/ |
+| GraphQL | 1 | learn/repos/.../GraphQL Injection/ |
+| JWT | 1 | learn/repos/.../JSON Web Token/ |
+| Request Smuggling | 1 | learn/repos/.../Request Smuggling/ |
+| Prototype Pollution | 1 | learn/repos/.../Prototype Pollution/ |
+| Race Condition | 1 | learn/repos/.../Race Condition/ |
+| API Key Leaks | 3 | learn/repos/.../API Key Leaks/ |
+| CSRF | 1 | learn/repos/.../Cross-Site Request Forgery/ |
+| IDOR | 1 | learn/repos/.../Insecure Direct Object References/ |
+| Mass Assignment | 1 | learn/repos/.../Mass Assignment/ |
+
+## HackTricks 渗透百科 (503+ 页面本地可用)
+路径: learn/repos/HackTricks-wiki_hacktricks/
+涵盖: Linux/Windows提权、AD攻击、云安全、Web渗透、移动安全、逆向工程
+
+## 🎯 实战速查: 遇到什么问题→用什么
+
+| 场景 | 第一步 | 第二步 | 第三步 | 本地载荷位置 |
+|------|-------|-------|-------|------------|
+| 登录框 | SQLi测试 | NoSQL测试 | 爆破(hydra) | SQL Injection/ |
+| 搜索框 | XSS | SSTI | 命令注入 | XSS Injection/ + SSTI/ |
+| 文件上传 | 扩展名绕过 | Content-Type绕过 | 图片马 | Upload Insecure Files/ |
+| URL参数 | LFI/RFI | SSRF | 目录穿越 | File Inclusion/ + SSRF/ |
+| API端点 | JWT分析 | GraphQL | IDOR | JSON Web Token/ + GraphQL/ |
+| 注册页 | Mass Assignment | 重复注册 | 权限提升 | Mass Assignment/ |
+| 密码重置 | 竞态条件 | Token泄露 | 响应操纵 | Race Condition/ |
+| 管理后台 | 目录爆破 | 源码泄露 | 默认凭证 | Insecure Source Code Management/ |
+| 内网主机 | SMB枚举 | Kerberoast | Pass-the-Hash | (AD攻击链) |
+| 容器环境 | 逃逸检测 | 特权模式 | Docker Socket | (容器逃逸链) |
+
+## 🔧 工具与本地知识库联动规则
+
+1. 任何Web测试前 → 先查 PayloadsAllTheThings 对应分类
+2. 遇到新技术栈 → 查 HackTricks 是否有对应章节
+3. 提权遇到阻碍 → 查 PEASS-ng (linPEAS/winPEAS)
+4. 内网横向移动 → 查 InternalAllTheThings + impacket
+5. 凭据获取 → mimikatz (Windows) + LaZagne (跨平台)
+6. 需要C2 → Sliver (已安装 v1.7.3, /usr/local/bin/sliver-server)
+7. 漏洞检测 → nuclei 13516模板 (/home/kali/nuclei-templates/)
+8. Exploit搜索 → searchsploit (本地Exploit-DB, /usr/share/exploitdb/)
+
+## 📦 知识点: GitHub 技术已本地化
+所有88个仓库的技术内容已通过 git 克隆到本地，AI可以直接:
+- grep 搜索关键词 → 找到确切攻击载荷
+- 读取 .md 文件 → 获取攻击步骤
+- 无需联网 → 所有技术离线可用
+- 定期 git pull → 保持最新
