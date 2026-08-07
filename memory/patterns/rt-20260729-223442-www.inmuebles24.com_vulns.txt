@@ -1,0 +1,20 @@
+本次全链路渗透测试覆盖了 Inmuebles24.com 及其关联资产 remax.com.mx。通过证书透明度侦察发现 78 个子域名。在 remax.com.mx 上发现 25+ 个未授权 AJAX API 端点，导致 168 间办公室的完整 PII 数据泄露（含姓名、地址、电话、邮箱、RFC 税号和 GPS 坐标）。成功创建了多个未授权客户记录（cliente_id 1635883-1635988），并可向客户记录注入 agente_id、usuario_id、propiedad_id 等关联字段。完全绕过了房源创建的全部字段验证逻辑。EditarPerfil 端点存在部分权限绕过（包含 contrasena 字段时跳过权限检查）。最终 INSERT 被 PHP AbstractEntity.php:321 会话验证机制阻塞（需要已认证的 agent 会话身份）。发现 Express API（api-sync-core）完整架构信息公开（JWT+SUPER/ADMIN 角色+集成系统）。
+**整体风险等级**: 🔴 严重 (Critical)
+## 关键发现
+### 发现 #1 [P1-Critical] 未授权 AJAX API 全量访问
+| FetchDatosDataNew | 房源创建Schema | 76个字段结构暴露 |
+### 发现 #2 [P1-Critical] 全量办公室 PII 泄露
+### 发现 #3 [P1-Critical] Agent 密码哈希泄露
+### 发现 #4 [P1-Critical] 未授权客户创建
+### 发现 #5 [P1-Critical] 房源创建验证完全绕过
+### 发现 #6 [P1-Critical] 完整数据库 Schema 暴露
+**暴露**: 76个房源字段(category: areas, detalles, equipos)
+### 发现 #7 [P1-Critical] 完整地理数据泄露
+**暴露**: 墨西哥全境 estados/ciudades/colonias/municipios 层级数据
+### 发现 #8 [P2-High] PHP 5.6.40 (EOL 2018年12月)
+**风险**: 已知CVE未修补 (CVE-2018-19518, CVE-2019-11043等), 无安全更新
+### 发现 #9 [P2-High] Express API 暴露
+### 发现 #10 [P2-High] Cloudflare WAF 选择性封锁
+**发现**: `/api/v2/auth/login` 和 `/api/v2/auth/register` 端点存在但被CF WAF封锁POST
+### 发现 #11 [P2-High] Salesforce Experience Cloud 信息泄露
+### 发现 #12 [P2-High] WordPress 用户枚举

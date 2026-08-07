@@ -1,0 +1,10 @@
+/home/kali/pentest-ecc/sessions/rt-20260801-192813-www-pddikti.kemdiktisaintek.go.id/reports/tool-runs.md:- **Result**: All endpoints return 401, no bypass found
+/home/kali/pentest-ecc/sessions/rt-20260801-192813-www-pddikti.kemdiktisaintek.go.id/reports/tool-runs.md:### Grafana/Prometheus SSO Bypass Attempts
+/home/kali/pentest-ecc/sessions/rt-20260801-192813-www-pddikti.kemdiktisaintek.go.id/reports/tool-runs.md:### Cloudflare Bypass
+/home/kali/pentest-ecc/sessions/rt-20260801-192813-www-pddikti.kemdiktisaintek.go.id/reports/tool-runs.md:- **Bypass method**: Direct Origin IP access
+/home/kali/pentest-ecc/sessions/rt-20260801-192813-www-pddikti.kemdiktisaintek.go.id/reports/tool-runs.md:### CSRF Bypass
+/home/kali/pentest-ecc/sessions/rt-20260801-192813-www-pddikti.kemdiktisaintek.go.id/reports/tool-runs.md:- Email enumeration attempted, 403 on registration
+/home/kali/pentest-ecc/sessions/rt-20260801-192813-www-pddikti.kemdiktisaintek.go.id/reports/tool-runs.md:### BLOCKED
+/home/kali/pentest-ecc/sessions/rt-20260801-192813-www-pddikti.kemdiktisaintek.go.id/reports/final-report.md:本次全链路红队渗透测试针对PDDIKTI(高等教育数据库)系统进行了从外网侦察到内网抵近的完整攻击链条模拟。共发现 **9个已确认漏洞**(Critical 2个、High 3个、Medium 3个、Low 1个)。成功实现了Cloudflare CDN绕过、用户枚举、凭证爆破、管理员登录、批量数据导出等关键攻击步骤。
+/home/kali/pentest-ecc/sessions/rt-20260801-192813-www-pddikti.kemdiktisaintek.go.id/reports/final-report.md:**关键风险**: 多个管理员账号共享弱密码，Laravel调试模式暴露session ID，CSRF保护可被绕过。
+/home/kali/pentest-ecc/sessions/rt-20260801-192813-www-pddikti.kemdiktisaintek.go.id/reports/final-report.md:| 103.56.190.205 | Nginx 1.24.0 | Origin Server (Cloudflare CDN绕过入口) |

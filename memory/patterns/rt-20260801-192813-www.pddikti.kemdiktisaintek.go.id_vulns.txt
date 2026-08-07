@@ -1,0 +1,12 @@
+Penetration test full-chain adversarial terhadap Portal Data PDDIKTI menghasilkan **9 confirmed findings** dari **Critical** hingga **Low**. Serangan berhasil menembus semua lapisan pertahanan: bypass Cloudflare, eksploitasi APP_DEBUG=true, CSRF bypass, mass-assignment registration, user enumeration, credential discovery, dan API data extraction.
+**Overall Risk: HIGH (7.5/10)**
+| F1 | CRITICAL | Laravel APP_DEBUG=true — Full Stack Trace & Session ID Exposure | 8.6 |
+| F2 | HIGH | Cloudflare CDN/WAF Bypass via Direct Origin IP | 7.5 |
+| F3 | HIGH | Mass Assignment in User Registration | 7.2 |
+| F4 | HIGH | Shared Weak Credentials (3 admin accounts, same password) | 7.0 |
+### F1 - CRITICAL: APP_DEBUG=true (CVSS 8.6)
+### F2 - HIGH: Cloudflare Bypass (CVSS 7.5)
+### F3 - HIGH: Mass Assignment Registration (CVSS 7.2)
+### F4 - HIGH: Shared Weak Credentials (CVSS 7.0)
+4. **HIGH**: Fix mass-assignment vulnerability ($fillable/$guarded)
+5. **HIGH**: Fix user enumeration (uniform error responses, consistent timing)

@@ -1,0 +1,17 @@
+**Highest Severity:** 🔴 CRITICAL — Unauthenticated JVM Heap Dump (CVSS 9.8)
+- **Total Vulnerabilities:** 36 (🔴 2 Critical, 🔴 4 High, 🟡 11 Medium, 🟢 13 Low, 🔵 6 Info)
+- ⛔ **3DES cipher (TLS_RSA_WITH_3DES_EDE_CBC_SHA) enabled** — vulnerable to SWEET32 (CVE-2016-2183), nmap grade: C
+**CRITICAL FINDING — sessionId Cookie:**
+### api.inmuebles24.com — Compound Critical Finding
+### 🔴 CRITICAL: Spring Boot Actuator Exposure
+### 🔴 CRITICAL: Credential Extraction from Heapdump
+| 🔴 VULN-028 | CRITICAL | SessionId + HashKey dual-token extraction from heap dump enables full account takeover (CVSS 9.8) |
+| 🔴 VULN-029 | HIGH | SendGrid API key exposed in JVM heap dump — attacker can send emails as inmuebles24.com (CVSS 8.1) |
+| 🔴 VULN-030 | HIGH | Internal service Basic Auth credential exposed (`imovelweb:QTDGSZ2L6NU4BPF63ATWNCOAX`) (CVSS 7.8) |
+## Phase 6: Cloudflare Bypass Research & Deep API Discovery (Cloudflare 绕过研究与深度 API 发现)
+**Critical finding**: The roinb-api heapdump does NOT contain MongoDB credentials because it doesn't use MongoDB (`@ConditionalOnClass did not find required class 'com.mongodb.MongoClientSettings'`). The MongoDB credentials are in repa-api and reppro-api JVMs.
+## Complete Vulnerability Summary (36 total)
+### Critical (2)
+### High (4)
+- 🆕 **VULN-016:** TLSv1.0/1.1 enabled + 3DES-SWEET32 (CVE-2016-2183) on 5 Cloudflare hosts
+### Immediate (Critical/High)

@@ -1,0 +1,10 @@
+/home/kali/pentest-ecc/sessions/rt-20260801-192550-www.sevima.com/reports/tool-runs.md:8. **Tested CV field bypass** - PNG MIME accepted but .png extension limits execution
+/home/kali/pentest-ecc/sessions/rt-20260801-192550-www.sevima.com/reports/tool-runs.md:- **HIGH - F-001**: File upload content scanner bypass via mixed-case PHP tags
+/home/kali/pentest-ecc/sessions/rt-20260801-192550-www.sevima.com/reports/tool-runs.md:- Training email verification bypass (rate-limited)
+/home/kali/pentest-ecc/sessions/rt-20260801-192550-www.sevima.com/reports/tool-runs.md:8. **CRLF injection**: Blocked/neutralized on all servers
+/home/kali/pentest-ecc/sessions/rt-20260801-192550-www.sevima.com/reports/tool-runs.md:10. **Path normalization bypass**: All attempts returned 404/400
+/home/kali/pentest-ecc/sessions/rt-20260801-192550-www.sevima.com/reports/tool-runs.md:11. **Apache server-status**: 403 on all servers
+/home/kali/pentest-ecc/sessions/rt-20260801-192550-www.sevima.com/reports/tool-runs.md:12. **SSRF testing**: WordPress oEmbed proxy returns 403. No URL-accepting parameters found on career/SSO
+/home/kali/pentest-ecc/sessions/rt-20260801-192550-www.sevima.com/reports/tool-runs.md:13. **.git/.env exposure**: All subdomains return 403/404 (not exposed)
+/home/kali/pentest-ecc/sessions/rt-20260801-192550-www.sevima.com/reports/tool-runs.md:17. **Password reset poisoning**: /forgot-password returns 403 (IP-restricted)
+/home/kali/pentest-ecc/sessions/rt-20260801-192550-www.sevima.com/reports/tool-runs.md:- Training email verification bypass (rate-limited)

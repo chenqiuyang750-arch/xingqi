@@ -1,0 +1,19 @@
+对 REMAX Mexico 网络资产进行了全链路渗透测试。发现了多项严重和高危安全漏洞，包括敏感数据泄露、目录列表暴露、PHP 配置信息泄露、过时软件版本、以及认证缺陷。
+**总体风险等级：严重 (CRITICAL)**
+### 发现的子域名
+共发现约 195 个子域，包括 dev, qa, beta, cdn, blog, admin 等。
+## 三、漏洞发现
+### 🔴 严重 (CRITICAL)
+#### C-01: api.remax.com.mx 目录列表泄露 + PII 数据暴露
+#### C-02: PHP Info 页面暴露
+#### C-03: composer.json 暴露
+### 🟠 高危 (HIGH)
+- 完整 TypeScript 栈跟踪暴露
+- RBAC 架构完全暴露
+#### H-05: .git 目录暴露
+- `https://dev.remax.com.mx/config.json` 暴露构建配置
+- `wp-json/wp/v2/users` 暴露 3 个用户:
+#### M-05: Google OAuth Client ID 暴露
+- `core-crm` HTML 暴露: `910300231099-hli9vd9ipug8q247v32k0c5u0795tfqd`
+- Server header 暴露完整版本字符串
+1. PHP 5.6.40/7.0.25 有已知 RCE 漏洞

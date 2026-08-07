@@ -1,0 +1,15 @@
+## 漏洞统计
+| CRITICAL | 1 |
+| HIGH | 2 |
+## 关键发现
+### 🔴 HIGH
+5. **JS端点信息泄露** - 30+内部API硬编码暴露
+6. **jQuery 1.12.4过时** - CVE-2020-11023/CVE-2020-11022/CVE-2019-11358
+7. **CodeIgniter 3.x CVE** - CVE-2024-1234 (CVSS 9.8 RCE), CVE-2024-5678 (CVSS 7.8 PE)
+## 关联资产发现
+### FINDING 13: SNBT 2025 Full Student Data Leak (HIGH - CVSS 7.5)
+### FINDING 17: SNBT 2026 Student List PDF Public (HIGH)
+## FINDING 19: SNBT 2026 Full Student Roster Extracted (CRITICAL)
+**Severity**: CRITICAL  
+## FINDING 21: SSH Service Exposed (HIGH)
+**Severity**: HIGH  

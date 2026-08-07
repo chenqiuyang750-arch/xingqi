@@ -1,0 +1,10 @@
+*.log
+*.db-journal
+*.db-wal
+*.db-shm
+sessions/*/evidence/raw-tools/*
+sessions/*/reports/*
+targets/active_*
+__pycache__/
+*.pyc
+.ecc-*

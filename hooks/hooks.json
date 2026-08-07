@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/kali/pentest-ecc/hooks/target-lock-hook.sh \"$(echo $CLAUDE_TOOL_INPUT | head -c 500)\"",
+            "description": "验证所有 Bash 命令的目标锁定",
+            "id": "pre:bash:target-lock",
+            "timeout": 2
+          }
+        ],
+        "description": "目标锁定验证 - 防止跑错目标"
+      },
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/kali/pentest-ecc/hooks/session-guard.sh",
+            "description": "会话边界守卫 - 防止串频道",
+            "id": "pre:session-guard",
+            "timeout": 2
+          }
+        ],
+        "description": "会话边界守卫"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/kali/pentest-ecc/hooks/session-logger.sh",
+            "description": "记录工具调用到会话日志",
+            "id": "post:session-logger",
+            "timeout": 2
+          }
+        ],
+        "description": "会话日志记录"
+      }
+    ]
+  }
+}

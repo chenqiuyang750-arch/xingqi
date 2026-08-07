@@ -1,0 +1,20 @@
+| Findings | 29 total (4 Critical, 7 High, 10 Medium, 4 Low, 4 Info) |
+### Critical Findings Summary
+  - Address: ARIES COMPOUND, W E HIGHWAY, PENKAR PADA RD, OPP GOLDEN CHEMICALS, MIRA ROAD EAST, Thane, Maharashtra 401101
+# Critical Findings Report - www.gst.gov.in
+### FINDING 1: [CRITICAL] Unauthenticated API Access - Production & Sandbox IRIS-IRP APIs
+**Severity**: CRITICAL (CVSS 9.1)
+**CWE**: CWE-306 (Missing Authentication for Critical Function)
+### FINDING 2: [HIGH] User Enumeration via Forgot Password (PROD)
+**Severity**: HIGH (CVSS 7.5)
+### FINDING 3: [HIGH] Unrestricted Account Registration  
+**Severity**: HIGH (CVSS 8.2)
+### FINDING 4: [HIGH] Sensitive Master Data Exposure
+**Severity**: HIGH (CVSS 7.5)
+### FINDING 13: [HIGH] Latest Production RSA Signing Key Exposure
+**Severity**: HIGH (CVSS 7.5)
+| CRITICAL | 1 | Unauthenticated API access to production IRIS-IRP backend |
+| HIGH | 4 | User enumeration, Unrestricted registration, Master data leak, RSA key exposure |
+3. **HIGH**: Remove differential responses in forgot password flow
+4. **HIGH**: Add CAPTCHA/rate limiting to signup endpoint
+5. **HIGH**: Restrict master data endpoints to authenticated users

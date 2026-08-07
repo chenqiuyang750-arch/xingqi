@@ -1,0 +1,10 @@
+/home/kali/pentest-ecc/sessions/rt-20260725-132256-www.baoviet.com.vn/reports/tool-runs.md:- 13 Zalo/webhook endpoints tested - ALL bypass JWTFilter
+/home/kali/pentest-ecc/sessions/rt-20260725-132256-www.baoviet.com.vn/reports/tool-runs.md:- authenticate-mobile: same loginAsAgency path, no bypass
+/home/kali/pentest-ecc/sessions/rt-20260725-132256-www.baoviet.com.vn/reports/tool-runs.md:- brics/login: same error, no bypass
+/home/kali/pentest-ecc/sessions/rt-20260725-132256-www.baoviet.com.vn/reports/tool-runs.md:- JWT bypass confirmed: 20+ endpoints (BVGO 4, Zalo 4, Webhook 6, Agreement 5, Public 3, Policy Create 3)
+/home/kali/pentest-ecc/sessions/rt-20260725-132256-www.baoviet.com.vn/reports/tool-runs.md:- JWT bypass confirmed: 22+ endpoints
+/home/kali/pentest-ecc/sessions/rt-20260725-132256-www.baoviet.com.vn/reports/tool-runs.md:- All `document/download/*` endpoints bypass JWTFilter (confirmed: carGCNBH, homeGCNBH, download/{id})
+/home/kali/pentest-ecc/sessions/rt-20260725-132256-www.baoviet.com.vn/reports/tool-runs.md:- `document/get-all-doc-product`: JWTFilter bypass but @Secured blocks (403 "Bạn không có quyền truy cập")
+/home/kali/pentest-ecc/sessions/rt-20260725-132256-www.baoviet.com.vn/reports/tool-runs.md:### Premium Calculation Endpoints (New Bypass)
+/home/kali/pentest-ecc/sessions/rt-20260725-132256-www.baoviet.com.vn/reports/tool-runs.md:- `POST /api/agency/product/tvc/premium-public` — JWT BYPASS ✓ (400 = reaches service)
+/home/kali/pentest-ecc/sessions/rt-20260725-132256-www.baoviet.com.vn/reports/tool-runs.md:- `POST /api/agency/product/tvc/premium-public/list` — JWT BYPASS ✓

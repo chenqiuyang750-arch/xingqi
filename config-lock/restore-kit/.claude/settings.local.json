@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*:*)",
+      "Bash(python3:*)",
+      "Bash(/home/kali/auto-fix.sh:*)",
+      "Bash(chmod +x /home/kali/auto-fix.sh)",
+      "Bash(curl -s http://localhost:8899/api/stats)",
+      "Bash(/dev/null echo:*)",
+      "Bash(kill 251679)",
+      "Bash(/home/kali/Claude/CLAUDE.md:*)",
+      "Bash(find /home/kali/ -name *test* -path */pentest-ecc/*)",
+      "Read(//**)",
+      "Read(//tmp/**)",
+      "Bash(ls -la /tmp/ecc-*)",
+      "Bash(ls -la /tmp/target-lock*)",
+      "Bash(ls -la /tmp/regression*)",
+      "Bash(find /home/kali/ -name regression* -o -name test_suite* -o -name full_test*)",
+      "Bash(bash /tmp/ecc-regression-test.sh 2>&1)",
+      "Bash(timeout 5 bash /home/kali/pentest-ecc/hooks/target-lock-hook.sh \"nmap -sV target.com\")",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(bash -x /tmp/ecc-regression-test.sh)",
+      "Bash(bash -n /tmp/ecc-regression-test.sh)",
+      "Bash(echo \"Syntax: $?\")",
+      "WebFetch",
+      "WebSearch",
+      "Glob",
+      "Grep",
+      "Write",
+      "Edit",
+      "mcp__*:*"
+    ],
+    "deny": [],
+    "defaultMode": "bypassPermissions"
+  },
+  "skipWebFetchPreflight": true
+}

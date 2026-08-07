@@ -1,0 +1,10 @@
+/home/kali/pentest-ecc/sessions/rt-20260803-210630-www.registrasi.unj.ac.id/reports/findings.md:| FLD-003 | High | MID Attack Check Bypass via User-Agent Manipulation | 103.196.14.63:8080 | confirmed | Linux UA triggers MID_ATK_CHECK=0 |
+/home/kali/pentest-ecc/sessions/rt-20260803-210630-www.registrasi.unj.ac.id/reports/findings.md:| FLD-014 | Critical | Apache Reverse Proxy Bypasses Sangfor VPN | 103.196.14.63:443 | confirmed | registrasi.unj.ac.id Host header reaches Next.js backend without VPN auth |
+/home/kali/pentest-ecc/sessions/rt-20260803-210630-www.registrasi.unj.ac.id/reports/findings.md:| FLD-018 | Info | Zod Validation Prevents All Injection Attacks | 103.196.14.63:443 | confirmed | Type confusion, NoSQL injection, prototype pollution all blocked by Zod |
+/home/kali/pentest-ecc/sessions/rt-20260803-210630-www.registrasi.unj.ac.id/reports/final-vulnerability-report.md:| 🟠 HIGH | 8 | 认证绕过、越权访问、管理员凭证泄露 |
+/home/kali/pentest-ecc/sessions/rt-20260803-210630-www.registrasi.unj.ac.id/reports/final-vulnerability-report.md:**影响:** 完全身份验证绕过，可访问所有受保护的 API 端点和 Server Actions。
+/home/kali/pentest-ecc/sessions/rt-20260803-210630-www.registrasi.unj.ac.id/reports/final-vulnerability-report.md:| SSRF/Host头部注入 | ❌ 已防护 | 403 Forbidden |
+/home/kali/pentest-ecc/sessions/rt-20260803-210630-www.registrasi.unj.ac.id/reports/final-vulnerability-report.md:12. **实施WAF规则** — 检测异常请求模式
+/home/kali/pentest-ecc/sessions/rt-20260803-210630-www.registrasi.unj.ac.id/reports/status.md:│           /cgi-bin/ → 403 Forbidden (空目录)
+/home/kali/pentest-ecc/sessions/rt-20260803-210630-www.registrasi.unj.ac.id/reports/status.md:### 已验证绕过技术
+/home/kali/pentest-ecc/sessions/rt-20260803-210630-www.registrasi.unj.ac.id/reports/status.md:| MID 攻击检测绕过 | Linux UA → MID_ATK_CHECK=0 | ✅ 绕过 |

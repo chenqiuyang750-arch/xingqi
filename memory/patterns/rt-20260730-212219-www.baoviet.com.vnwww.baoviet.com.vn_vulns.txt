@@ -1,0 +1,13 @@
+对 BAOVIET HOLDINGS 数字资产进行了全链路外部安全评估，覆盖主站、非寿险电商平台、代理商门户等 6 个核心资产。发现 11 个安全问题（5个中危、6个低危），并识别出 5 条可行攻击路径。
+**最严重发现**: Origin IP 暴露绕过 Cloudflare 保护；车险电商平台多个 API 端点无需认证即可访问。
+| baoviet.com.vn (origin) | nginx/1.25.3 @ 103.154.0.54 | 暴露 | 中 |
+## 发现清单
+| F3 | Origin IP 暴露绕过 Cloudflare | 5.0 | 已验证 |
+### 路径3: Agency 门户 API 后端发现 (中危)
+### 已发现端点 (30+)
+| 端点 | 功能 | 认证 | 发现 |
+## 高严重度追加发现 (Phase 4+ 验证)
+**描述**: Agency门户的Spring Boot后端 (`api-agency.baoviet.com.vn`) 暴露了 `/management/prometheus` 端点，无需任何认证即可访问。该端点返回60,040行详细的运营指标。
+**描述**: Spring Boot 后端在所有5xx错误响应中返回完整Java堆栈跟踪，暴露内部类名、方法名和行号。
+### F14: API 后端子域名发现与端点映射 (中危)
+**描述**: 主动发现 `api-agency.baoviet.com.vn` Spring Boot 后端，并通过 Prometheus metrics 获取了完整的 80+ API 路由表。关键车险端点包括:

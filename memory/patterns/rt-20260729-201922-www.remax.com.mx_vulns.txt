@@ -1,0 +1,17 @@
+API 网关、开发环境和多个办公子域。识别了 19 项安全漏洞，其中包括 5 项严重级别和 7 项高危级别。
+**最严重发现**：PHP 5.6.40（2018年EOL）、完整依赖清单公开暴露、Spring Boot 堆栈跟踪泄露。
+## 2. 关键发现汇总
+| CR-01 | 🔴 CRITICAL | PHP 5.6.40 EOL 含已知 RCE | www.remax.com.mx |
+| CR-02 | 🔴 CRITICAL | config.json 公开暴露 | www.remax.com.mx |
+| CR-03 | 🔴 CRITICAL | composer.json + installed.json 公开 | www.remax.com.mx |
+| CR-04 | 🔴 CRITICAL | vendor/ 目录列表 | www.remax.com.mx |
+| CR-05 | 🔴 CRITICAL | Spring Boot 完整堆栈跟踪 | core-crm.remax.com.mx |
+| HI-01 | 🟠 HIGH | dev 环境与生产一致 | dev.remax.com.mx |
+| HI-02 | 🟠 HIGH | Firebase API Keys JS 暴露 | core-crm.remax.com.mx |
+| HI-03 | 🟠 HIGH | Google OAuth Client ID 暴露 | core-crm.remax.com.mx |
+| HI-04 | 🟠 HIGH | CORS Access-Control-Allow-Origin: * | core-crm.remax.com.mx |
+| HI-05 | 🟠 HIGH | /backup/ 独立 CI 应用暴露 | www.remax.com.mx |
+| HI-06 | 🟠 HIGH | 用户枚举可行 | www.remax.com.mx |
+| HI-07 | 🟠 HIGH | HTML 注入 (登录表单) | www.remax.com.mx |
+| SwiftMailer | 5.4.8 | 🟠 CVE-2016-10074 |
+### AP-01: PHP RCE 验证 (CVE-2019-11043)

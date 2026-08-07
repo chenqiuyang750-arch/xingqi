@@ -1,0 +1,10 @@
+/home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/reports/tool-runs.md:| 2026-08-04T01:32:26.566403 | continuation | local-fallback | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/evidence/uis_pdf/150.jpg |
+/home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/reports/findings-20260805.md:## Finding 2: WAF Bypass via Tor Network [HIGH]
+/home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/reports/findings-20260805.md:The AWS ELB Web Application Firewall ("SVM-BTM") blocks direct HTTP requests after rate limiting detection. However, requests routed through the Tor network (SOCKS5 proxy) consistently bypass the WAF without triggering blocks.
+/home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/reports/findings-20260805.md:# Direct access (blocked after ~500 requests)
+/home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/reports/findings-20260805.md:curl https://uis.siakadcloud.com/spmbfront/login  # Returns 403 SVM-BTM
+/home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/reports/findings-20260805.md:**Impact**: The WAF can be trivially bypassed, allowing unrestricted brute-force attacks, vulnerability scanning, and exploitation attempts at reduced speed.
+/home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/reports/findings.md:- **Description**: file IDs are sequential and can be enumerated across all tenants on the CDN (assets.siakadcloud.com). The CDN has NO WAF/rate limiting, unlike the main application domains.
+/home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/reports/findings.md:- **Rate Limiting Observed**: UIS returned HTTP 403 after numerous login attempts
+/home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/reports/findings.md:1. **CDN (assets.siakadcloud.com)**: No authentication, no WAF, sequential file IDs
+/home/kali/pentest-ecc/sessions/rt-20260803-075245-www.siakadcloud.com/reports/findings.md:3. **Detail Pengumuman Pages**: SEO-friendly slugs expose file associations (currently WAF-blocked)

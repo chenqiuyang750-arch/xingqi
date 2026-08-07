@@ -1,0 +1,6 @@
+/home/kali/.claude/settings.json
+/home/kali/.claude/settings.local.json
+/home/kali/.claude/normal-chat/.claude/settings.local.json
+/home/kali/pentest-ecc/scripts/session-manager.sh
+/home/kali/pentest-ecc/config-lock/restore-kit/一键修复.sh
+/home/kali/pentest-ecc/config-lock/restore-kit/RESTORE_KIT.sha256

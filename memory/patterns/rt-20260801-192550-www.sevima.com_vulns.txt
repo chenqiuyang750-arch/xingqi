@@ -1,0 +1,19 @@
+| 发现总数 | 11 个已验证发现 |
+SEVIMA 是印尼最大的 EdTech 公司，运营 186+ 子域名的 SaaS 平台集群。本次测试发现了多个严重安全漏洞，包括 SSO 平台的 CORS 通配符配置、E-SIGN API 的用户枚举、Training 平台开放注册等问题。最关键的是，通过开放注册和 SSO 横向移动，成功获取了对 CBT（在线考试系统）、Training（培训平台）和 E-SIGN（电子签名平台）的认证访问权限。
+## 🔴 严重发现 (Critical)
+**CVSS 评分**：7.5 (High) — CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
+## 🟡 高危发现 (High)
+### H2 - 多平台公开暴露
+**暴露文件**：
+**暴露的内部架构**：
+**发现的可访问端口**：`/http-bind`(200), `/api`(200), `/room`(200)
+**暴露文件**：`/asset-manifest.json`, `/manifest.json`
+## 🟡 中危发现 (Medium)
+`/wp-json/` 暴露 Wordfence、Yoast、WPForms、Site Health 等插件信息。
+## 🟢 低危发现 (Low)
+Subfinder + Wayback 发现大量子域名，含 GitLab、Jenkins、Vault、SonarQube 等 DevOps 工具（多数仅内网可访）。
+### L2 - Nikto 杂项发现
+| 资产发现 | ✅ | 186 子域, 38K+ Wayback URLs |
+| Web 漏洞 | ✅ | XSS/SQLi 未发现，CORS 严重 |
+| API 漏洞 | ✅ | 用户枚举，验证信息泄露 |
+| Shell 获取 | 🔲 | 无 RCE 向量发现 |

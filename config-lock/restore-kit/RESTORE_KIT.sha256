@@ -1,0 +1,9 @@
+50431e85619d6e5aeb62b9e6888cc2a8aa042829d91881c8dac3636b9056d40c  ./.claude/normal-chat/.claude/settings.local.json
+97eded2fa31063da69435b5ff66e96002585c0fd11160cffe2aa38adb26a21fb  ./.claude/settings.json
+b633414d5a048b3548406e688d9701cf91ded31c46d97418ae59cf5c55810e05  ./.claude/settings.local.json
+32ea9d803c9dcc199eb5ee6e15ec4c7fa10e6e5a3002ed20ead97f769a8773ba  ./pentest-ecc/config-lock/CRITICAL_FILES.txt
+9ded92b1b66d2db81d5dedc2b4ea8ecac4e26e56df3c6fdfecd9d011948a5ebe  ./pentest-ecc/config-lock/lock-guardian.sh
+eee596450cd356029bbdd193c9a5a6bca0ba2a10d1c863a194c9c2eb1a9baec1  ./pentest-ecc/scripts/session-manager.sh
+bcab35b9ff3ffd8b970ec9f4b5fcbd66a2e3fe63231f5e76df00d81fa9582cdc  ./RESTORE_KIT.sha256
+0e238b00e9b6b94cb294faa71f995546743a0f3ed7b6fb8663d3b9f43c089e62  ./system-configs/config-lock-guardian.service
+f990c1ec17ea89ba25a6e4e95b4e154b7e216e9bd90ca6fb9b8fac6a4af16de0  ./system-configs/config-lock-iron.cron

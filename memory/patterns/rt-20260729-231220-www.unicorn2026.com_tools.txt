@@ -1,0 +1,23 @@
+| 2026-07-29T23:15:56.307482 | recon | hexstrike-nmap | HexStrike | skipped |  |  |
+| 2026-07-29T23:16:04.029980 | fuzz | hexstrike-ffuf | HexStrike | skipped |  |  |
+| 2026-07-29T23:16:07.165986 | cve | hexstrike-nuclei | HexStrike | skipped |  |  |
+| 2026-07-29T23:18:50.627906 | recon | nmap-full-port-chunk | Local Kali | timeout |  | /home/kali/pentest-ecc/sessions/rt-20260729-231220-www.unicorn2026.com/evidence/raw-tools/recon-nmap-full-port-chunk-231549764137.txt |
+| 2026-07-29T23:19:42.311417 | recon | katana | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260729-231220-www.unicorn2026.com/evidence/raw-tools/recon-katana-231918918979.txt |
+| 2026-07-29T23:21:24.942624 | fuzz | ffuf-metadata | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260729-231220-www.unicorn2026.com/evidence/raw-tools/fuzz-ffuf-metadata-231943922428.txt |
+| 2026-07-29T23:24:42.956493 | fuzz | ffuf-safe-matrix-standard | Local Kali | timeout |  | /home/kali/pentest-ecc/sessions/rt-20260729-231220-www.unicorn2026.com/evidence/raw-tools/fuzz-ffuf-safe-matrix-standard-232139039093.txt |
+| 2026-07-29T23:27:53.102182 | fuzz | ffuf-safe-matrix-standard-validation-1 | Local Kali | timeout |  | /home/kali/pentest-ecc/sessions/rt-20260729-231220-www.unicorn2026.com/evidence/raw-tools/fuzz-ffuf-safe-matrix-standard-validation-1-232449411768.txt |
+长耗时调用由本地限时 nuclei 执行
+长耗时调用由本地限速 ffuf 执行
+Command (ffuf-metadata):
+Command (ffuf-safe-matrix-standard):
+Command (ffuf-safe-matrix-standard-validation-1):
+Command (hexstrike-ffuf):
+Command (hexstrike-nmap):
+Command (hexstrike-nuclei):
+Command (katana):
+Command (nmap-full-port-chunk):
+ffuf -w /home/kali/pentest-ecc/sessions/rt-20260729-231220-www.unicorn2026.com/evidence/raw-tools/safe-fuzz-matrix-paths.txt -u https://www.unicorn2026.com/FUZZ -rate 1 -t 1 -timeout 10 -mc 200,204,301,302,307,401,403 -of json
+ffuf -w /home/kali/pentest-ecc/sessions/rt-20260729-231220-www.unicorn2026.com/evidence/raw-tools/safe-fuzz-matrix-paths.txt -u https://www.unicorn2026.com/FUZZ -rate 2 -t 2 -timeout 10 -mc 200,204,301,302,307,401,403 -of json
+ffuf -w /home/kali/pentest-ecc/sessions/rt-20260729-231220-www.unicorn2026.com/evidence/raw-tools/surface-metadata-paths.txt -u https://www.unicorn2026.com/FUZZ -rate 5 -t 2 -mc 200,204,301,302,307,401,403 -of json
+katana -u https://www.unicorn2026.com -d 2 -jc -kf robotstxt -kf sitemapxml -rl 4 -timeout 10 -silent
+nmap -Pn -T3 --max-rate 100 --max-retries 1 --scan-delay 10ms --open -p 1-8192 --host-timeout 3m www.unicorn2026.com

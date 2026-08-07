@@ -1,0 +1,23 @@
+| 2026-08-04T00:35:36.882488 | recon | nmap-full-port-chunk | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260804-001741-www.pddikti.kemdiktisaintek.go.id/evidence/raw-tools/recon-nmap-full-port-chunk-003533551768.txt |
+| 2026-08-04T00:35:39.536491 | recon | hexstrike-nmap | HexStrike | skipped |  |  |
+| 2026-08-04T00:35:50.876821 | fuzz | hexstrike-ffuf | HexStrike | skipped |  |  |
+| 2026-08-04T00:35:52.076874 | cve | hexstrike-nuclei | HexStrike | skipped |  |  |
+| 2026-08-04T00:36:20.814575 | recon | katana | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260804-001741-www.pddikti.kemdiktisaintek.go.id/evidence/raw-tools/recon-katana-003608407774.txt |
+| 2026-08-04T00:36:28.370319 | fuzz | ffuf-metadata | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260804-001741-www.pddikti.kemdiktisaintek.go.id/evidence/raw-tools/fuzz-ffuf-metadata-003625267893.txt |
+| 2026-08-04T00:36:56.399030 | fuzz | ffuf-safe-matrix-standard | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260804-001741-www.pddikti.kemdiktisaintek.go.id/evidence/raw-tools/fuzz-ffuf-safe-matrix-standard-003641970875.txt |
+长耗时调用由本地限时 nuclei 执行
+长耗时调用由本地限速 ffuf 执行
+Command (ffuf-metadata):
+Command (ffuf-safe-matrix-standard):
+Command (hexstrike-ffuf):
+Command (hexstrike-nmap):
+Command (hexstrike-nuclei):
+Command (katana):
+Command (nmap-full-port-chunk):
+- ffuf directory scan: 0 additional paths found (SPA catches all routes)
+ffuf -w /home/kali/pentest-ecc/sessions/rt-20260804-001741-www.pddikti.kemdiktisaintek.go.id/evidence/raw-tools/safe-fuzz-matrix-paths.txt -u https://www.pddikti.kemdiktisaintek.go.id/FUZZ -rate 4 -t 2 -timeout 10 -mc 200,204,301,302,307,401,403 -of json
+ffuf -w /home/kali/pentest-ecc/sessions/rt-20260804-001741-www.pddikti.kemdiktisaintek.go.id/evidence/raw-tools/surface-metadata-paths.txt -u https://www.pddikti.kemdiktisaintek.go.id/FUZZ -rate 5 -t 2 -mc 200,204,301,302,307,401,403 -of json
+katana -u https://www.pddikti.kemdiktisaintek.go.id -d 2 -jc -kf robotstxt -kf sitemapxml -rl 4 -timeout 10 -silent
+nmap -Pn -T3 --max-rate 100 --max-retries 1 --scan-delay 10ms --open -p 1-8192 --host-timeout 3m www.pddikti.kemdiktisaintek.go.id
+- **Tool**: curl, Python requests, ffuf (HexStrike)
+- **Tools**: curl, Python requests, HexStrike (fierce, ffuf, nuclei, subfinder, paramspider, httpx)

@@ -1,0 +1,3 @@
+[CRITICAL] GCS Public Bucket Exposure
+[CRITICAL] Corover Chatbot API Authentication Bypass
+[HIGH] Liferay JSONWS API Exposure

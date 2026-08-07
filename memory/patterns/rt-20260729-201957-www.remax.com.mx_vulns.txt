@@ -1,0 +1,14 @@
+### 总体风险等级: 🔴 严重 (CRITICAL)
+本次评估发现多项严重安全漏洞，包括未认证 API 端点导致的全量 Agent 个人数据泄露、MD5 无盐密码哈希泄露、源代码和配置文件暴露、生产开发环境混淆，以及大量过时/已终止支持的软件组件。
+**最严重发现**: 无需任何认证即可通过 `POST /ajax/FetchAgenteData` 获取 3,345 条用户完整记录，包括用户名、邮箱、手机号、密码哈希（MD5）、API Token 和最后访问时间。
+## 关键发现总览
+| 编号 | 严重度 | 漏洞 | CVSS | 影响范围 |
+| VULN-001 | 🔴 CRITICAL | 未认证 AJAX API - Agent 全量数据泄露 | 9.8 | 3,345 条用户 PII |
+| VULN-002 | 🔴 CRITICAL | MD5 无盐密码哈希 | 8.5 | 3,341 可破解哈希 |
+| VULN-003 | 🔴 CRITICAL | Vendor 目录列表 + installed.json 暴露 | 7.5 | 完整依赖版本 |
+| VULN-004 | 🟠 HIGH | PHP Info 公开 (api.remax.com.mx) | 7.5 | 完整 PHP 配置 |
+| VULN-005 | 🟠 HIGH | 敏感文件公开 (composer.json等) | 6.5 | 项目架构泄露 |
+| VULN-006 | 🟠 HIGH | EOL 软件栈 (PHP 5.6/7.0) | 8.0 | 大量已知 CVE |
+## 详细技术发现
+### VULN-003/005: 配置和依赖暴露
+ vendor暴露    FetchMensajes      639个Admin         455个Token          MercadoLibre集成

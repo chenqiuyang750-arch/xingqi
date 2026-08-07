@@ -1,0 +1,10 @@
+/home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/reports/initial-findings.md:### Finding 4: Intranet Subdomain Bypass (High)
+/home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/reports/initial-findings.md:- **Description:** The intranet subdomain occasionally bypasses Cloudflare WAF and serves the full application
+/home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/reports/initial-findings.md:- **Risk:** WAF bypass enables direct attacks against the application
+/home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/reports/initial-findings.md:- **Recommendation:** Ensure consistent Cloudflare WAF configuration across all hostnames
+/home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/reports/initial-findings.md:### Blocked Testing Areas (Cloudflare)
+/home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/reports/initial-findings.md:- All .bum endpoints return 403 (Under Attack JS Challenge)
+/home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/reports/initial-findings.md:- CDN JS files blocked (cannot analyze for API endpoints)
+/home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/reports/initial-findings.md:1. Attempt browser-based testing for Cloudflare bypass
+/home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/reports/tool-runs.md:真实 Agent DAG：scope -> (recon || hexstrike || full-port || WAF) -> surface -> safe fuzz -> account -> web/api -> validation -> chain -> report
+/home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/reports/tool-runs.md:| 2026-07-29T22:37:48.648431 | recon | wafw00f | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260729-223530-www.inmuebles24.com/evidence/raw-tools/recon-wafw00f-223741226272.txt |

@@ -1,0 +1,29 @@
+| 2026-07-25T13:15:45.655524 | recon | hexstrike-nmap | HexStrike | skipped |  |  |
+| 2026-07-25T13:15:48.066458 | recon | nmap-full-port-chunk | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/recon-nmap-full-port-chunk-131543198325.txt |
+| 2026-07-25T13:16:17.259611 | fuzz | hexstrike-ffuf | HexStrike | skipped |  |  |
+| 2026-07-25T13:16:17.321893 | cve | hexstrike-nuclei | HexStrike | skipped |  |  |
+| 2026-07-25T13:16:39.882606 | recon | katana | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/recon-katana-131618368527.txt |
+| 2026-07-25T13:16:42.201536 | fuzz | ffuf-metadata | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/fuzz-ffuf-metadata-131639946237.txt |
+| 2026-07-25T13:17:08.965077 | fuzz | ffuf-safe-matrix-standard | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/fuzz-ffuf-safe-matrix-standard-131642691926.txt |
+| 2026-07-25T14:06:14.611813 | recon | hexstrike-nmap | HexStrike | skipped |  |  |
+| 2026-07-25T14:06:14.882809 | fuzz | hexstrike-ffuf | HexStrike | skipped |  |  |
+| 2026-07-25T14:06:14.935085 | cve | hexstrike-nuclei | HexStrike | skipped |  |  |
+| 2026-07-25T14:06:16.566448 | recon | nmap-full-port-chunk | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/recon-nmap-full-port-chunk-140611679471.txt |
+| 2026-07-25T14:06:39.245917 | recon | katana | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/recon-katana-140617465797.txt |
+| 2026-07-25T14:06:41.551740 | fuzz | ffuf-metadata | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/fuzz-ffuf-metadata-140639312997.txt |
+| 2026-07-25T14:06:55.223060 | fuzz | ffuf-safe-matrix-standard | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/fuzz-ffuf-safe-matrix-standard-140642062460.txt |
+长耗时调用由本地限时 nuclei 执行
+长耗时调用由本地限速 ffuf 执行
+Command (ffuf-metadata):
+Command (ffuf-safe-matrix-standard):
+Command (hexstrike-ffuf):
+Command (hexstrike-nmap):
+Command (hexstrike-nuclei):
+Command (katana):
+Command (nmap-full-port-chunk):
+ffuf -w /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/safe-fuzz-matrix-paths.txt -u https://www.pis.delhi.gov.in/FUZZ -rate 2 -t 2 -timeout 10 -mc 200,204,301,302,307,401,403 -of json
+ffuf -w /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/safe-fuzz-matrix-paths.txt -u https://www.pis.delhi.gov.in/FUZZ -rate 4 -t 2 -timeout 10 -mc 200,204,301,302,307,401,403 -of json
+ffuf -w /home/kali/pentest-ecc/sessions/rt-20260725-131445-www.pis.delhi.gov.in/evidence/raw-tools/surface-metadata-paths.txt -u https://www.pis.delhi.gov.in/FUZZ -rate 5 -t 2 -mc 200,204,301,302,307,401,403 -of json
+katana -u https://www.pis.delhi.gov.in -d 2 -jc -kf robotstxt -kf sitemapxml -rl 4 -timeout 10 -silent
+nmap -Pn -T3 --max-rate 100 --max-retries 1 --scan-delay 10ms --open -p 1-8192 --host-timeout 3m www.pis.delhi.gov.in
+nmap -Pn -T3 --max-rate 100 --max-retries 1 --scan-delay 10ms --open -p 8193-16384 --host-timeout 3m www.pis.delhi.gov.in

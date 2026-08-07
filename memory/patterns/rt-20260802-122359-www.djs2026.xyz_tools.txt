@@ -1,0 +1,1 @@
+- Server: Exceptionally well-hardened (6369 nuclei templates = 0 findings, proper JWT validation, no debug endpoints)

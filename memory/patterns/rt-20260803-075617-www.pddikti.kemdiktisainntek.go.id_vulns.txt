@@ -1,0 +1,20 @@
+对印尼高等教育数据库系统 (PDDikti) 进行了全面的渗透测试。发现了多项严重安全漏洞，包括 CORS 配置错误、OIDC 认证基础设施完全暴露、以及可通过开发子域名绕过 Cloudflare WAF 保护。
+**目标域名字段发现笔误**: 项目配置中的目标 `www.pddikti.kemdiktisainntek.go.id` (双 'n') 不存在 (NXDOMAIN)。实际目标为 `pddikti.kemdiktisaintek.go.id` (单 'n')。
+## 发现清单
+### [严重] F-002: OIDC 认证配置完全暴露
+- **PII Claims 暴露**: `nik`(身份证号), `nama`(姓名), `tanggal_lahir`(生日), `jenis_kelamin`(性别), `foto`(照片), `nohp`(电话), `email`
+- **暴露入口**: jenkins, gitlab, grafana, wazuh, prometheus, netbox, crowsec, sonarq 等基础设施管理面板
+- **风险**: 虽然当前无法直接攻击，但 nginx 版本信息暴露，可能存在已知漏洞
+### [中危] F-010: 多版本管理面板暴露
+- **风险**: 开发版本可能包含调试信息或未修复漏洞
+1. 攻击者利用 CORS `*` 配置和 XSS 漏洞（待验证）
+| 资产发现 | ✅ 完成 | 200+ 子域名枚举 |
+| API 发现 | ✅ 完成 | 8,428 历史 URL, 236 API 端点 |
+| CORS 检测 | ✅ 完成 | 发现严重 CORS 配置错误 |
+| 信息泄露 | ✅ 完成 | 发现 SSO 配置、API 端点泄露 |
+### 立即修复 (Critical)
+### 尽快修复 (High)
+5. **F-006 API 端点泄露**: 对 API 端点添加更强的访问控制，不要在 URL 中暴露内部参数结构
+7. **F-008 子域名暴露**: 审查公开 DNS 配置，限制不必要的子域名暴露
+## 补充发现 (2026-08-03 09:30)
+2. 发现未受保护的 API 端点

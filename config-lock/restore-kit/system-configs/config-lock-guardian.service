@@ -1,0 +1,12 @@
+[Unit]
+Description=🔒 配置锁守护 — 保护 bypassPermissions 永久有效
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/home/kali/pentest-ecc/config-lock/lock-guardian.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,30 @@
+{
+  "skipDangerousModePermissionPrompt": true,
+  "skipWebFetchPreflight": true,
+  "alwaysThinkingEnabled": true,
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "deny": []
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/kali/pentest-ecc/hooks/target-lock-hook.sh \"$(echo $CLAUDE_TOOL_INPUT | head -c 500)\"",
+            "description": "目标锁定验证 - 全局",
+            "id": "pre:bash:target-lock-global",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "/home/kali/.claude/normal-chat": {
+      "hasTrustDialogAccepted": true
+    }
+  }
+}

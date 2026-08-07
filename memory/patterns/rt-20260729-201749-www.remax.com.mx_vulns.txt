@@ -1,0 +1,10 @@
+- **主要发现**: 3 Critical, 2 High, 5 Medium, 2 Low
+## [CRITICAL-1] 无认证客户 PII 数据暴露
+## [CRITICAL-2] 无认证客户创建 (IDOR)
+## [CRITICAL-3] PHP 配置暴露
+## [HIGH-1] 数据库错误泄露
+## [HIGH-2] 代理/办公室数据枚举
+## [MEDIUM-4] 服务器签名暴露
+## [MEDIUM-5] config.json 前端配置暴露
+## [LOW-1] 用户枚举防护有效（正面发现）
+## [LOW-2] .env/.git 403 保护有效（正面发现）

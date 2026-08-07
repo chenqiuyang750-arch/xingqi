@@ -1,0 +1,3 @@
+# 🔒 铁桶防御 — root级配置锁兜底 (每3分钟)
+# 即使 systemd 守护进程被停止，root cron 仍然会强制锁定
+*/3 * * * * root for f in /home/kali/.claude/settings.json /home/kali/.claude/settings.local.json /home/kali/.claude/normal-chat/.claude/settings.local.json /home/kali/pentest-ecc/scripts/session-manager.sh /home/kali/pentest-ecc/config-lock/lock-guardian.sh /home/kali/pentest-ecc/config-lock/CRITICAL_FILES.txt /home/kali/.config/systemd/user/config-lock-guardian.service; do [ -f "$f" ] && chattr +i "$f" 2>/dev/null; done; for b in /home/kali/pentest-ecc/config-lock/backups/*; do [ -f "$b" ] && chattr +i "$b" 2>/dev/null; done

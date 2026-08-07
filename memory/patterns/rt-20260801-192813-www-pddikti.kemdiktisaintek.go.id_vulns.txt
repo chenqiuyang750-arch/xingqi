@@ -1,0 +1,12 @@
+本次全链路红队渗透测试针对PDDIKTI(高等教育数据库)系统进行了从外网侦察到内网抵近的完整攻击链条模拟。共发现 **9个已确认漏洞**(Critical 2个、High 3个、Medium 3个、Low 1个)。成功实现了Cloudflare CDN绕过、用户枚举、凭证爆破、管理员登录、批量数据导出等关键攻击步骤。
+**关键风险**: 多个管理员账号共享弱密码，Laravel调试模式暴露session ID，CSRF保护可被绕过。
+## 已确认漏洞
+### CRITICAL (2)
+#### 1. Cloudflare CDN绕过 + APP_DEBUG暴露
+- **细节**: Origin IP直连绕过Cloudflare CDN/WAF保护。APP_DEBUG=true导致Ignition调试页暴露: 完整路径、Laravel 12.26.4、PHP 8.3.26、pgsql、session ID、.env变量
+### HIGH (3)
+#### 6. Ignition调试页面暴露
+- **细节**: 6个XLSX共205MB可公开下载,均为聚合统计数据,**未发现PII**
+1. DNS枚举 -> 发现Origin IP 103.56.190.205
+3. APP_DEBUG=true -> Ignition暴露session/config
+10. 开发基础设施侦察 -> SonarQube/MinIO/PANGO/Grafana发现

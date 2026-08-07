@@ -1,0 +1,12 @@
+对 SEVIMA siAkad Cloud（一个300+高校租户的 SaaS 学术管理平台）执行了全面安全评估。在第一阶段侦察和攻击面发现中确认了 8 项安全问题，包括 2 个高风险和 4 个中等风险发现。
+## 发现详情
+### F-002: SSO CORS 配置错误 [HIGH]
+**严重性**: 🔴 High | **CVSS**: 7.5 (AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N)
+### F-006: PMB 公开无认证访问 [HIGH]
+**严重性**: 🔴 High | **CVSS**: 6.5 (AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L)
+HTTP 响应头暴露内部架构信息：
+### F-005: Firebase DB URL 暴露 [MEDIUM]
+前端 JS `custom.js` 暴露 Firebase 实时数据库 URL: `https://siakad-cloud-2.firebaseio.com`
+虽当前有权限保护，但 URL 暴露增加了攻击面。建议通过环境变量注入而非前端硬编码。
+### F-003: Google OAuth Client ID 暴露 [LOW]
+Google OAuth `client_id` 在前端暴露，可被用于钓鱼攻击伪装 Google 登录。

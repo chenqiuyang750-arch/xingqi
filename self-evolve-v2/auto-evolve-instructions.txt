@@ -1,0 +1,14 @@
+🧬 自动进化系统 — 强制执行：
+
+1. 每发现新漏洞/新绕过/成功利用后，立即执行：
+   `python3 /home/kali/pentest-ecc/self-evolve-v2/evolution-v2.py`
+
+2. 每完成一个阶段(侦察/漏洞发现/利用/后渗透)后，提取 1-3 条可复用技术模式，
+   写入 reports/tool-runs.md 的 [EVOLVE] 标记行。
+
+3. 遇到与历史会话相似的目标特征时，先读取
+   /home/kali/pentest-ecc/memory/memory-context.txt 中的"按问题类型"推荐技术。
+
+4. final-report.md 完成后，生成 reports/evolution-notes.md。
+
+5. 禁止等待定时扫描——发现即存入，当场进化。

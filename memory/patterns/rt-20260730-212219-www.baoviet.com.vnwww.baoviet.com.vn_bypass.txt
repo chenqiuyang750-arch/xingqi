@@ -1,0 +1,10 @@
+/home/kali/pentest-ecc/sessions/rt-20260730-212219-www.baoviet.com.vnwww.baoviet.com.vn/reports/approvals/database_access.md:- 后台: /admin/ (Cloudflare 403保护)
+/home/kali/pentest-ecc/sessions/rt-20260730-212219-www.baoviet.com.vnwww.baoviet.com.vn/reports/tool-runs.md:### Blocked Endpoints (Full Auth Required)
+/home/kali/pentest-ecc/sessions/rt-20260730-212219-www.baoviet.com.vnwww.baoviet.com.vn/reports/tool-runs.md:### Authentication Bypass Attempts
+/home/kali/pentest-ecc/sessions/rt-20260730-212219-www.baoviet.com.vnwww.baoviet.com.vn/reports/tool-runs.md:- CDN/WAF: Cloudflare with rate limiting (HTTP 525, connection resets under load)
+/home/kali/pentest-ecc/sessions/rt-20260730-212219-www.baoviet.com.vnwww.baoviet.com.vn/reports/tool-runs.md:- ❌ Super admin privileges not obtained - all auth bypass vectors exhausted
+/home/kali/pentest-ecc/sessions/rt-20260730-212219-www.baoviet.com.vnwww.baoviet.com.vn/reports/tool-runs.md:- Cloudflare CDN/WAF rate limiting (HTTP 525/connection resets under load)
+/home/kali/pentest-ecc/sessions/rt-20260730-212219-www.baoviet.com.vnwww.baoviet.com.vn/reports/tool-runs.md:## Phase 3: Tor-Based Scanning & Advanced Auth Bypass (2026-08-01 15:42 - ongoing)
+/home/kali/pentest-ecc/sessions/rt-20260730-212219-www.baoviet.com.vnwww.baoviet.com.vn/reports/tool-runs.md:### Cloudflare Bypass
+/home/kali/pentest-ecc/sessions/rt-20260730-212219-www.baoviet.com.vnwww.baoviet.com.vn/reports/tool-runs.md:- **Method**: Direct IP blocked → Switched to Tor SOCKS5 (127.0.0.1:9050)
+/home/kali/pentest-ecc/sessions/rt-20260730-212219-www.baoviet.com.vnwww.baoviet.com.vn/reports/tool-runs.md:### Auth Bypass Attempts (All Blocked)

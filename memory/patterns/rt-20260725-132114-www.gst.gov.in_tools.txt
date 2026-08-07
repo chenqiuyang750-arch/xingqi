@@ -1,0 +1,20 @@
+| 2026-07-25T13:22:34.667718 | recon | hexstrike-nmap | HexStrike | skipped |  |  |
+| 2026-07-25T13:22:35.852662 | recon | nmap-full-port-chunk | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-132114-www.gst.gov.in/evidence/raw-tools/recon-nmap-full-port-chunk-132230811203.txt |
+| 2026-07-25T13:22:39.261535 | fuzz | hexstrike-ffuf | HexStrike | skipped |  |  |
+| 2026-07-25T13:22:39.331628 | cve | hexstrike-nuclei | HexStrike | skipped |  |  |
+| 2026-07-25T13:23:02.104460 | recon | katana | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-132114-www.gst.gov.in/evidence/raw-tools/recon-katana-132240526147.txt |
+| 2026-07-25T13:23:04.534282 | fuzz | ffuf-metadata | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-132114-www.gst.gov.in/evidence/raw-tools/fuzz-ffuf-metadata-132302180078.txt |
+| 2026-07-25T13:23:31.521966 | fuzz | ffuf-safe-matrix-standard | Local Kali | completed | 0 | /home/kali/pentest-ecc/sessions/rt-20260725-132114-www.gst.gov.in/evidence/raw-tools/fuzz-ffuf-safe-matrix-standard-132305289974.txt |
+长耗时调用由本地限时 nuclei 执行
+长耗时调用由本地限速 ffuf 执行
+Command (ffuf-metadata):
+Command (ffuf-safe-matrix-standard):
+Command (hexstrike-ffuf):
+Command (hexstrike-nmap):
+Command (hexstrike-nuclei):
+Command (katana):
+Command (nmap-full-port-chunk):
+ffuf -w /home/kali/pentest-ecc/sessions/rt-20260725-132114-www.gst.gov.in/evidence/raw-tools/safe-fuzz-matrix-paths.txt -u https://www.gst.gov.in/FUZZ -rate 2 -t 2 -timeout 10 -mc 200,204,301,302,307,401,403 -of json
+ffuf -w /home/kali/pentest-ecc/sessions/rt-20260725-132114-www.gst.gov.in/evidence/raw-tools/surface-metadata-paths.txt -u https://www.gst.gov.in/FUZZ -rate 5 -t 2 -mc 200,204,301,302,307,401,403 -of json
+katana -u https://www.gst.gov.in -d 2 -jc -kf robotstxt -kf sitemapxml -rl 4 -timeout 10 -silent
+nmap -Pn -T3 --max-rate 100 --max-retries 1 --scan-delay 10ms --open -p 1-8192 --host-timeout 3m www.gst.gov.in

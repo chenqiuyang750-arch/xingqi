@@ -1,0 +1,10 @@
+## Classification: CRITICAL — Full Student Data Exfiltration
+| # | Vulnerability | Severity | Impact |
+| V1 | SSO User Enumeration via /api/users | HIGH | 2,450 users exposed |
+| V2 | Weak Password Policy | CRITICAL | 5 accounts cracked (name=password pattern) |
+| V3 | VITE_CLIENT_SECRET in JS Bundle | CRITICAL | OAuth client_secret exposed publicly |
+| V4 | Cross-App Bearer Token Reuse | CRITICAL | SSO token works on all apps (Mandiri, SIDUMABA) |
+| V5 | OAuth Client Credentials Grant | HIGH | Any SSO token → Mandiri client access |
+| V6 | SIDUMABA Admin API No Role Check | HIGH | Non-admin-sidumaba token works on admin endpoints |
+3. **High**: Add audience validation to SSO Bearer tokens — prevent cross-app reuse
+4. **High**: Add role-based access control to SIDUMABA admin endpoints

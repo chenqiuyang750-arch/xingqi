@@ -1,0 +1,10 @@
+/home/kali/pentest-ecc/sessions/rt-20260802-122359-www.djs2026.xyz/reports/tool-runs.md:| recon | a5.djs2026.xyz access | 403 Forbidden on all paths (blocked after session 2) |
+/home/kali/pentest-ecc/sessions/rt-20260802-122359-www.djs2026.xyz/reports/tool-runs.md:| recon | Vhost enumeration | www/ap/sb identical behavior, a5 blocked |
+/home/kali/pentest-ecc/sessions/rt-20260802-122359-www.djs2026.xyz/reports/tool-runs.md:- 4 subdomains: www (CF), ap (origin 207.56.28.116), sb (CF), a5 (origin 108.187.4.208 - BLOCKED)
+/home/kali/pentest-ecc/sessions/rt-20260802-122359-www.djs2026.xyz/reports/tool-runs.md:1. CRITICAL: Admin WS cross-role auth bypass (member JWT accepted on admin WS)
+/home/kali/pentest-ecc/sessions/rt-20260802-122359-www.djs2026.xyz/reports/tool-runs.md:6. MEDIUM: a5 admin backend on separate origin (now blocked)
+/home/kali/pentest-ecc/sessions/rt-20260802-122359-www.djs2026.xyz/reports/tool-runs.md:- Total blocked vectors: 52
+/home/kali/pentest-ecc/sessions/rt-20260802-122359-www.djs2026.xyz/reports/tool-runs.md:| recon | Origin direct HTTPS | Bypasses Cloudflare (no CF-RAY), accesses nginx directly on 207.56.28.116:443 |
+/home/kali/pentest-ecc/sessions/rt-20260802-122359-www.djs2026.xyz/reports/tool-runs.md:| exploit | Smuggling admin API bypass | All admin endpoints return 401 - no localhost trust bypass |
+/home/kali/pentest-ecc/sessions/rt-20260802-122359-www.djs2026.xyz/reports/tool-runs.md:| recon | a5 origin scan | 80/443 both 403 Forbidden (completely blocked) |
+/home/kali/pentest-ecc/sessions/rt-20260802-122359-www.djs2026.xyz/reports/tool-runs.md:1. **Origin bypass**: Direct HTTPS to 207.56.28.116:443 works - Cloudflare WAF can be bypassed
