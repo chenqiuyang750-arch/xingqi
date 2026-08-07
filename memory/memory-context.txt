@@ -1,3 +1,5 @@
+## 🔒 永久锁定约束: 禁止修改 bypassPermissions 配置文件 (4个chattr+i + 4层防御) | 详见 system-locks.md
+
 <!-- MEMORY-INJECT:START -->
 
 ## 🧠 红队记忆 — 实战经验积累
