@@ -195,7 +195,7 @@ conn.close()
             if [ -f "$prompt_file" ]; then
                 exec "$claude_bin" --bare --permission-mode bypassPermissions --append-system-prompt-file "/home/kali/pentest-ecc/memory/memory-context.txt" --append-system-prompt-file "/home/kali/pentest-ecc/self-evolve-v2/auto-evolve-instructions.txt" --append-system-prompt-file "$prompt_file"
             else
-                exec "$claude_bin" --bare --permission-mode bypassPermissions
+                exec "$claude_bin" --bare --permission-mode bypassPermissions --append-system-prompt-file "/home/kali/pentest-ecc/memory/memory-context.txt" --append-system-prompt-file "/home/kali/pentest-ecc/self-evolve-v2/auto-evolve-instructions.txt"
             fi
         fi
     fi

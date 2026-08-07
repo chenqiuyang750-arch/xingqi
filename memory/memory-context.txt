@@ -305,7 +305,34 @@
 
 
 
-### 🎯 按问题类型 — AI 提炼的实战技术 (08-07 03:24)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### 🎯 按问题类型 — AI 提炼的实战技术 (08-07 03:34)
 
 **API_EXPLOIT** | 工具: ffuf → burp → curl
 - ✅ `## FINDING 18: [CRITICAL] Swagger API Documentation Publicly Accessible **Severity**: CRITICAL (CVSS` (效100%)
